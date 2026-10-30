@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">
-<refactoring comment="Rename resource &apos;runnerz&apos; to &apos;module-2&apos;" description="Rename resource &apos;runnerz&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/runnerz" name="module-2" stamp="1793383272804" updateReferences="true"/>
-</session>
