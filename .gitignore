@@ -1,4 +1,11 @@
-/.metadata/
+# Eclipse
+.metadata/
+.project
+.classpath
+.settings/
+
+# Maven
+target/
 
 # Compiled class file
 *.class
