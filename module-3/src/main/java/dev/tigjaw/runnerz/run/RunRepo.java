@@ -27,6 +27,21 @@ public class RunRepo {
                 10, Location.INDOOR));
     }
 
+    public void create(Run run) {
+        runs.add(run);
+    }
+
+    public void update(Run run, Integer id) {
+        Optional<Run> existingRun = findByID(id);
+        if (existingRun.isPresent()) {
+            runs.set(runs.indexOf(existingRun.get()), run);
+        }
+    }
+
+    public void delete(Integer id) {
+        runs.removeIf(run -> run.id().equals(id));
+    }
+
     public Optional<Run> findByID(Integer id) {
         return runs.stream().filter(run -> run.id() == id).findFirst();
     }
