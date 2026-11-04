@@ -24,8 +24,8 @@ public class RunController{
     }
 
     @GetMapping("/{id}")
-    public Run findByID(@PathVariable Integer id) {
-        Optional<Run> run = runRepo.findByID(id);
+    public Run findById(@PathVariable Integer id) {
+        Optional<Run> run = runRepo.findById(id);
         if(run.isEmpty()) {
             throw new RunNotFoundException();
         }

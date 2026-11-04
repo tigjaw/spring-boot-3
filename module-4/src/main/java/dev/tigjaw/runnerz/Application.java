@@ -20,7 +20,11 @@ public class Application {
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
+
 	
+
+	/*
+	// using data.sql
 	@Bean
 	CommandLineRunner runner() {
 		return args -> {
@@ -35,5 +39,24 @@ public class Application {
 			log.info("Run: {}", run);
 		};
 	}
+	*/
 
+	/*
+	// using runRepo.create(Run)
+	@Bean
+	CommandLineRunner runner(RunRepo runRepo) {
+		return args -> {
+			Run run = new Run(
+					1,
+					"First Run",
+					LocalDateTime.now(),
+					LocalDateTime.now().plusHours(1),
+					5,
+					Location.OUTDOOR
+			);
+			log.info("Run: {}", run);
+			runRepo.create(run); // must delete data.sql.txt for this to run
+		};
+	}
+	*/
 }
