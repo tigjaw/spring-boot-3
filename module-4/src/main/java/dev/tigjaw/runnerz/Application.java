@@ -21,8 +21,6 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
-	
-
 	/*
 	// using data.sql
 	@Bean
