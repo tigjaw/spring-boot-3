@@ -18,10 +18,11 @@ connect to local host: http://localhost:8080/api/runs
 - **Model the domain:** represent a run as a Java record, with an enum for its location.
 - **Expose data through REST:** revisit the run model and controller code under [module-2/src/main/java/dev/tigjaw/runnerz/run](module-2/src/main/java/dev/tigjaw/runnerz/run).
 
-### Module 3 — Add CRUD and validation
-- **Separate HTTP handling from data access:** the controller delegates to a repository, initially backed by an in-memory list.
-- **Map CRUD operations to REST:** `GET`, `POST`, `PUT`, and `DELETE`, with response statuses such as `201 Created` and `204 No Content`.
-- **Validate input and domain rules:** Bean Validation annotations check fields; the `Run` record constructor checks that completion follows start.
+### Module 3 — Spring MVC, CRUD, and validation
+- **Spring MVC basics:** build REST APIs with Spring MVC and define endpoints using `@RestController`, `@GetMapping`, and related mapping annotations.
+- **In-memory CRUD:** handle create, read, update, and delete operations through a repository backed by a temporary in-memory `List`.
+- **HTTP communication:** receive request bodies and path variables, return appropriate HTTP statuses such as `201 Created` and `204 No Content`, and validate incoming data.
+- **Validation and domain rules:** Bean Validation annotations check fields; the `Run` record constructor checks that completion follows start.
 - **Handle missing records:** review `RunNotFoundException` and the controller's lookup path.
 - **Revisit:** [RunController.java](module-3/src/main/java/dev/tigjaw/runnerz/run/RunController.java), [RunRepo.java](module-3/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [Run.java](module-3/src/main/java/dev/tigjaw/runnerz/run/Run.java).
 
@@ -31,8 +32,9 @@ connect to local host: http://localhost:8080/api/runs
 - **Keep the repository boundary:** the controller still calls a repository, while the persistence implementation changes.
 - **Revisit:** [RunRepo.java](module-4/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [application.properties](module-4/src/main/resources/application.properties).
 
-### Module 4.5 — Use Spring Data JDBC
+### Module 4.5 — Spring Data JDBC and Dockerized PostgreSQL
 - **Replace hand-written repository operations with Spring Data:** extend `ListCrudRepository` for common CRUD methods.
 - **Use convention-based queries:** `findAllByLocation` derives a query from the method name.
 - **Mark persistence metadata:** `@Id` identifies the key; `@Version` supports optimistic locking.
-- **Switch to PostgreSQL and configure schema initialization:** review [RunRepo.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [Run.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/Run.java), and [application.properties](module-4.5/src/main/resources/application.properties).
+- **Move from embedded H2 to an external database:** use Docker and Docker Compose to run PostgreSQL and manage the database service.
+- **Configure PostgreSQL and schema initialization:** review [RunRepo.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [Run.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/Run.java), [application.properties](module-4.5/src/main/resources/application.properties), and [compose.yaml](module-4.5/compose.yaml).
