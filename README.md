@@ -10,3 +10,29 @@ see guide: https://www.youtube.com/watch?v=31KTdfRH6nY
 connect to localhost h2 console: http://localhost:8080/h2-console/
 <br>
 connect to local host: http://localhost:8080/api/runs
+
+## Module principles
+
+### Module 2 — Build the REST API
+- **Spring Boot app setup:** use the web MVC starter to build a Java web application.
+- **Model the domain:** represent a run as a Java record, with an enum for its location.
+- **Expose data through REST:** revisit the run model and controller code under [module-2/src/main/java/dev/tigjaw/runnerz/run](module-2/src/main/java/dev/tigjaw/runnerz/run).
+
+### Module 3 — Add CRUD and validation
+- **Separate HTTP handling from data access:** the controller delegates to a repository, initially backed by an in-memory list.
+- **Map CRUD operations to REST:** `GET`, `POST`, `PUT`, and `DELETE`, with response statuses such as `201 Created` and `204 No Content`.
+- **Validate input and domain rules:** Bean Validation annotations check fields; the `Run` record constructor checks that completion follows start.
+- **Handle missing records:** review `RunNotFoundException` and the controller's lookup path.
+- **Revisit:** [RunController.java](module-3/src/main/java/dev/tigjaw/runnerz/run/RunController.java), [RunRepo.java](module-3/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [Run.java](module-3/src/main/java/dev/tigjaw/runnerz/run/Run.java).
+
+### Module 4 — Persist with JDBC
+- **Move from in-memory storage to a database:** define the table in [schema.sql](module-4/src/main/resources/schema.sql) and configure the H2 datasource.
+- **Use `JdbcClient` for SQL-backed CRUD:** queries map rows to `Run`; updates check affected-row counts.
+- **Keep the repository boundary:** the controller still calls a repository, while the persistence implementation changes.
+- **Revisit:** [RunRepo.java](module-4/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [application.properties](module-4/src/main/resources/application.properties).
+
+### Module 4.5 — Use Spring Data JDBC
+- **Replace hand-written repository operations with Spring Data:** extend `ListCrudRepository` for common CRUD methods.
+- **Use convention-based queries:** `findAllByLocation` derives a query from the method name.
+- **Mark persistence metadata:** `@Id` identifies the key; `@Version` supports optimistic locking.
+- **Switch to PostgreSQL and configure schema initialization:** review [RunRepo.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/RunRepo.java), [Run.java](module-4.5/src/main/java/dev/tigjaw/runnerz/run/Run.java), and [application.properties](module-4.5/src/main/resources/application.properties).
