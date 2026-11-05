@@ -14,10 +14,10 @@ import java.io.InputStream;
 public class RunJsonDataLoader implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(RunJsonDataLoader.class);
-    private final RunRepo runRepo;
+    private final jdbcClientRunRepo runRepo;
     private final ObjectMapper objectMapper;
 
-    public RunJsonDataLoader(RunRepo runRepo, ObjectMapper objectMapper) {
+    public RunJsonDataLoader(jdbcClientRunRepo runRepo, ObjectMapper objectMapper) {
         this.runRepo = runRepo;
         this.objectMapper = objectMapper;
     }
